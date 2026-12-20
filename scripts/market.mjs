@@ -163,6 +163,9 @@ function walkFiles(dir, errs, label, relPrefix = 'files') {
 function scanUnit(u, errs) {
   const j = readManifest(u, errs);
   if (!j) return null;
+  // readManifest 已记录「files 必须是数组」；这里必须停住，否则下面的 for..of 会把
+  // 类型错误抛成未捕获的 TypeError（validate 打印堆栈而不是 FAIL）。
+  if (!Array.isArray(j.files)) return null;
   for (const e of readdirSync(u.dir).sort())
     if (e !== 'pack.json' && e !== 'files') errs.push(`${u.rel}: 版本目录根部只允许 pack.json 与 files/，发现 ${e}`);
   const onDisk = walkFiles(u.dir, errs, u.rel);
