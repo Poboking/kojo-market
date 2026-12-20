@@ -55,6 +55,7 @@ function pathViolations(p) {
   if (typeof p !== 'string' || p.length === 0) return ['path 必须是非空字符串'];
   if (p.includes('\\')) e.push('path 必须是 posix 相对路径（不得含反斜杠）');
   if (/^[A-Za-z]:/.test(p)) e.push('path 不得带盘符');
+  else if (p.includes(':')) e.push('path 不得含冒号（NTFS 备用数据流注入面）');
   if (p.startsWith('/')) e.push('path 不得是绝对路径');
   const segs = p.split('/');
   if (segs.some((s) => s === '' || s === '.' || s === '..')) e.push('path 含空段/./.. 段');
