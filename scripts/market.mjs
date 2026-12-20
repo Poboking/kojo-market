@@ -313,7 +313,7 @@ const packEntries = (m) => [
   ...m.files.map((f) => ({ name: f.path, data: readFileSync(join(m.dir, ...f.path.split('/'))) })),
 ];
 
-const MANIFEST_KEYS = ['schema', 'kind', 'id', 'version', 'name', 'author', 'license', 'redistribute', 'sourceUrl', 'summary', 'minAppVersion', 'gameId', 'files'];
+const MANIFEST_KEYS = ['schema', 'kind', 'id', 'version', 'name', 'author', 'license', 'redistribute', 'sourceUrl', 'summary', 'minAppVersion', 'gameId', 'overrideFunctions', 'files'];
 const manifestJson = (meta, files) => {
   const o = {};
   for (const k of MANIFEST_KEYS) {
